@@ -1,0 +1,16 @@
+{
+  "name": "qr-code-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QR code landing page that routes to WhatsApp message or phone call without exposing the phone number in the QR.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0"
+  }
+}
+

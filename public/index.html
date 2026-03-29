@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Portal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>QR Portal</h1>
+        <p class="subtitle">
+          Creator mode: enter a phone number to build a QR anyone can use.
+          Scanning opens your site, then WhatsApp or the phone app
+          (number is included in the portal link as <code>?p=</code>).
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="grid">
+          <div>
+            <div class="row">
+              <a id="testWhatsapp" class="btn link" href="#" rel="noreferrer"
+                >Message on WhatsApp</a
+              >
+              <a id="testCall" class="btn link" href="#" rel="noreferrer"
+                >Call</a
+              >
+            </div>
+
+            <div class="hint" id="portalHint">
+              If you want a prefilled WhatsApp message, generate a QR with a
+              message (creator mode).
+            </div>
+
+            <div id="generatorControls" hidden>
+              <label class="label" for="phoneInput">Phone number</label>
+              <input
+                id="phoneInput"
+                class="input"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="e.g. 15551234567 (digits, country code included)"
+              />
+
+              <label class="label" for="whatsappText" style="margin-top: 14px"
+                >Optional WhatsApp prefilled message</label
+              >
+              <textarea
+                id="whatsappText"
+                class="textarea"
+                rows="3"
+                maxlength="1000"
+                placeholder="e.g. Hi! I scanned your QR code."
+              ></textarea>
+
+              <div class="row">
+                <button id="downloadPng" class="btn" disabled>Download PNG</button>
+              </div>
+
+              <div class="hint">
+                QR points to <code id="qrUrl">…</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="qrWrap">
+            <div id="qr" class="qr"></div>
+            <div id="error" class="error" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="footerText"></span>
+      </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.0/qrcode.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
+
